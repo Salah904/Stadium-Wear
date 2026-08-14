@@ -1,0 +1,265 @@
+{
+  "sections": {
+    "hero": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Habille-toi comme un pro ⚽",
+            "heading_size": "h0"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "Maillots clubs &amp; sélections · 200 et 300 DH · Paiement à la livraison",
+            "text_style": "subtitle"
+          }
+        },
+        "button": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Voir tous les maillots",
+            "button_link_1": "shopify://collections/tous-les-maillots",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": ["heading", "text", "button"],
+      "settings": {
+        "image_overlay_opacity": 35,
+        "image_height": "medium",
+        "desktop_content_position": "middle-left",
+        "show_text_box": false,
+        "image_behavior": "none",
+        "desktop_content_alignment": "left",
+        "color_scheme": "scheme-3",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": true,
+        "show_text_below": false
+      }
+    },
+    "nouveautes": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Derniers arrivages",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "nouveautes",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "swipe_on_mobile": true,
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "padding_top": 40,
+        "padding_bottom": 20
+      }
+    },
+    "best_sellers": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Notre sélection",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "best-sellers",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "swipe_on_mobile": true,
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "padding_top": 20,
+        "padding_bottom": 40
+      }
+    },
+    "clubs": {
+      "type": "sw-club-selector",
+      "blocks": {
+        "psg": {
+          "type": "club",
+          "settings": {
+            "collection": "psg",
+            "label": "PSG"
+          }
+        },
+        "real": {
+          "type": "club",
+          "settings": {
+            "collection": "real-madrid",
+            "label": "Real Madrid"
+          }
+        },
+        "barca": {
+          "type": "club",
+          "settings": {
+            "collection": "fc-barcelone",
+            "label": "FC Barcelone"
+          }
+        },
+        "bayern": {
+          "type": "club",
+          "settings": {
+            "collection": "bayern-munich",
+            "label": "Bayern Munich"
+          }
+        },
+        "manutd": {
+          "type": "club",
+          "settings": {
+            "collection": "manchester-united",
+            "label": "Man. United"
+          }
+        },
+        "arsenal": {
+          "type": "club",
+          "settings": {
+            "collection": "arsenal",
+            "label": "Arsenal"
+          }
+        },
+        "juventus": {
+          "type": "club",
+          "settings": {
+            "collection": "juventus",
+            "label": "Juventus"
+          }
+        },
+        "wydad": {
+          "type": "club",
+          "settings": {
+            "collection": "wydad-ac",
+            "label": "Wydad AC"
+          }
+        }
+      },
+      "block_order": ["psg", "real", "barca", "bayern", "manutd", "arsenal", "juventus", "wydad"],
+      "settings": {
+        "title": "Trouve ton club",
+        "heading_size": "h2",
+        "subtitle": "Clubs et sélections disponibles en stock",
+        "columns_mobile": "4",
+        "columns_desktop": 8,
+        "button_label": "Voir tous les maillots",
+        "button_link": "shopify://collections/tous-les-maillots",
+        "color_scheme": "scheme-2",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "why_us": {
+      "type": "sw-why-us",
+      "blocks": {
+        "cod": {
+          "type": "argument",
+          "settings": {
+            "icon": "cod",
+            "title": "Paiement à la livraison",
+            "text": "<p>Vous payez en espèces au livreur, à la réception du colis. Aucune carte requise.</p>"
+          }
+        },
+        "delivery": {
+          "type": "argument",
+          "settings": {
+            "icon": "truck",
+            "title": "Livraison rapide",
+            "text": "<p>24 à 48h sur Rabat, Salé, Témara et Bouznika. 2 à 4 jours partout ailleurs au Maroc.</p>"
+          }
+        },
+        "returns": {
+          "type": "argument",
+          "settings": {
+            "icon": "return",
+            "title": "Échange sous 48h",
+            "text": "<p>Mauvaise taille ? On échange, tant que le maillot est intact et non porté.</p>"
+          }
+        },
+        "quality": {
+          "type": "argument",
+          "settings": {
+            "icon": "quality",
+            "title": "Qualité contrôlée",
+            "text": "<p>Chaque maillot est vérifié à la main avant expédition : flocage, coutures, étiquette.</p>"
+          }
+        }
+      },
+      "block_order": ["cod", "delivery", "returns", "quality"],
+      "settings": {
+        "title": "Pourquoi acheter chez Stadium Wear",
+        "heading_size": "h2",
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "reviews": {
+      "type": "sw-reviews",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "title": "Ils portent déjà Stadium Wear",
+        "heading_size": "h2",
+        "subtitle": "",
+        "color_scheme": "scheme-2",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Reçois les nouveaux arrivages en premier",
+            "heading_size": "h2"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Un e-mail à chaque nouvel arrivage, pas plus. Pour un suivi de commande, écris-nous sur WhatsApp.</p>"
+          }
+        },
+        "email_form": {
+          "type": "email_form"
+        }
+      },
+      "block_order": ["heading", "paragraph", "email_form"],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 48
+      }
+    }
+  },
+  "order": ["hero", "nouveautes", "best_sellers", "clubs", "why_us", "reviews", "newsletter"]
+}

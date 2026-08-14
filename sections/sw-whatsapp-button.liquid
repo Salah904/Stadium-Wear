@@ -1,0 +1,65 @@
+{{ 'sw-custom.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign raw_number = section.settings.phone | default: settings.whatsapp_number
+  assign phone = raw_number | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' | remove: '.'
+  assign prefilled = section.settings.message | default: settings.whatsapp_message | url_encode
+-%}
+
+{%- if phone != blank -%}
+  <a
+    class="sw-whatsapp"
+    href="https://wa.me/{{ phone }}{% if prefilled != blank %}?text={{ prefilled }}{% endif %}"
+    target="_blank"
+    rel="noopener"
+    aria-label="{{ section.settings.label | default: 'Nous contacter sur WhatsApp' | escape }}"
+  >
+    <span class="sw-whatsapp__icon">{% render 'sw-icon', icon: 'whatsapp' %}</span>
+    {%- if section.settings.show_label -%}
+      <span class="sw-whatsapp__label">{{ section.settings.label }}</span>
+    {%- endif -%}
+  </a>
+{%- elsif request.design_mode -%}
+  <p class="sw-whatsapp__setup">
+    Renseignez votre numéro WhatsApp au format international (ex. 212612345678) dans les
+    paramètres du thème ou dans cette section.
+  </p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Bouton WhatsApp flottant",
+  "class": "sw-whatsapp-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Numéro WhatsApp",
+      "info": "Format international sans « + » ni espaces, ex. 212612345678. Par défaut, le numéro des paramètres du thème."
+    },
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Message pré-rempli",
+      "info": "Par défaut, le message des paramètres du thème."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_label",
+      "label": "Afficher le libellé à côté de l'icône",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Libellé",
+      "default": "Besoin d'aide ?"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bouton WhatsApp flottant"
+    }
+  ]
+}
+{% endschema %}

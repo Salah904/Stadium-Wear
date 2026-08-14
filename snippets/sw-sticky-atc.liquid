@@ -1,0 +1,42 @@
+{%- comment -%}
+  Renders the mobile sticky "add to cart" bar.
+
+  It does not own a form of its own: it mirrors the state of the real product
+  form rendered by `buy-buttons` and forwards clicks to it, so variant
+  selection, quantity, inventory rules and error handling all keep working
+  through Dawn's own product-form element.
+
+  Accepts:
+  - product: {Object} product object.
+  - section_id: {String} id of the section the product form belongs to.
+
+  Usage:
+  {% render 'sw-sticky-atc', product: product, section_id: section.id %}
+{%- endcomment -%}
+
+{%- if product != blank -%}
+  <sw-sticky-atc
+    class="sw-sticky-atc"
+    data-section-id="{{ section_id }}"
+    hidden
+  >
+    <div class="sw-sticky-atc__inner">
+      <div class="sw-sticky-atc__details">
+        <span class="sw-sticky-atc__title">{{ product.title }}</span>
+        <span class="sw-sticky-atc__price" data-sw-sticky-price>
+          {{- product.selected_or_first_available_variant.price | money -}}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        class="button button--primary sw-sticky-atc__button"
+        data-sw-sticky-submit
+      >
+        {{ 'products.product.add_to_cart' | t }}
+      </button>
+    </div>
+  </sw-sticky-atc>
+
+  <script src="{{ 'sw-sticky-atc.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
