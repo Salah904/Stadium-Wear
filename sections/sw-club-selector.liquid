@@ -1,0 +1,233 @@
+{{ 'sw-custom.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .sw-clubs {
+    --sw-clubs-columns-mobile: {{ section.settings.columns_mobile }};
+    --sw-clubs-columns-desktop: {{ section.settings.columns_desktop }};
+  }
+
+  #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <h2 class="sw-section-title {{ section.settings.heading_size }}">{{ section.settings.title }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.subtitle != blank -%}
+      <p class="sw-section-subtitle">{{ section.settings.subtitle }}</p>
+    {%- endif -%}
+
+    <ul class="sw-clubs list-unstyled" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign club_collection = collections[block.settings.collection]
+          assign club_label = block.settings.label
+
+          if club_label == blank and club_collection != blank
+            assign club_label = club_collection.title
+          endif
+
+          assign club_url = block.settings.link
+          if club_url == blank and club_collection != blank
+            assign club_url = club_collection.url
+          endif
+
+          assign club_image = block.settings.image
+          if club_image == blank and club_collection != blank
+            assign club_image = club_collection.image
+          endif
+        -%}
+
+        <li class="sw-clubs__item" {{ block.shopify_attributes }}>
+          <a
+            href="{{ club_url | default: '#' }}"
+            class="sw-clubs__link"
+            {% if club_label != blank %}
+              aria-label="{{ club_label | escape }}"
+            {% endif %}
+          >
+            <span class="sw-clubs__badge">
+              {%- if club_image != blank -%}
+                {{
+                  club_image
+                  | image_url: width: 240
+                  | image_tag:
+                    loading: 'lazy',
+                    width: 120,
+                    height: 120,
+                    class: 'sw-clubs__image',
+                    sizes: '(min-width: 750px) 120px, 90px',
+                    widths: '90, 120, 180, 240',
+                    alt: club_label
+                }}
+              {%- else -%}
+                <span class="sw-clubs__initials" aria-hidden="true">
+                  {{- club_label | slice: 0, 2 | upcase -}}
+                </span>
+              {%- endif -%}
+            </span>
+            <span class="sw-clubs__label">{{ club_label }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if section.settings.button_label != blank -%}
+      <div class="sw-clubs__footer">
+        <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="button">
+          {{- section.settings.button_label -}}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Sélecteur par club",
+  "tag": "section",
+  "class": "sw-club-selector-section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Trouve ton club"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        { "value": "h2", "label": "Moyen" },
+        { "value": "h1", "label": "Grand" },
+        { "value": "h0", "label": "Très grand" }
+      ],
+      "default": "h2",
+      "label": "Taille du titre"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Sous-titre",
+      "default": "Clubs et sélections disponibles en stock"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        { "value": "3", "label": "3 colonnes" },
+        { "value": "4", "label": "4 colonnes" }
+      ],
+      "default": "3",
+      "label": "Colonnes sur mobile"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 4,
+      "max": 8,
+      "step": 1,
+      "default": 6,
+      "label": "Colonnes sur ordinateur"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texte du bouton",
+      "default": "Voir tous les maillots"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Lien du bouton"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Jeu de couleurs",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Espacement"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Marge haute",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Marge basse",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "club",
+      "name": "Club",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection du club"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Écusson / vignette",
+          "info": "Par défaut, l'image de la collection est utilisée. Utilisez vos propres visuels pour éviter tout problème de droits sur les logos officiels."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Nom affiché",
+          "info": "Par défaut, le titre de la collection."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Lien personnalisé",
+          "info": "Par défaut, l'URL de la collection."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sélecteur par club",
+      "blocks": [
+        { "type": "club" },
+        { "type": "club" },
+        { "type": "club" },
+        { "type": "club" },
+        { "type": "club" },
+        { "type": "club" }
+      ]
+    }
+  ]
+}
+{% endschema %}

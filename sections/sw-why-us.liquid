@@ -1,0 +1,182 @@
+{{ 'sw-custom.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .sw-why {
+    --sw-why-columns-desktop: {{ section.blocks.size | at_most: 4 }};
+    --sw-why-columns-mobile: {{ section.settings.columns_mobile }};
+  }
+
+  #shopify-section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <h2 class="sw-section-title {{ section.settings.heading_size }}">{{ section.settings.title }}</h2>
+    {%- endif -%}
+
+    <ul class="sw-why list-unstyled" role="list">
+      {%- for block in section.blocks -%}
+        <li class="sw-why__item" {{ block.shopify_attributes }}>
+          <span class="sw-why__icon">{% render 'sw-icon', icon: block.settings.icon %}</span>
+          <h3 class="sw-why__title">{{ block.settings.title }}</h3>
+          {%- if block.settings.text != blank -%}
+            <div class="sw-why__text rte">{{ block.settings.text }}</div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Pourquoi nous choisir",
+  "tag": "section",
+  "class": "sw-why-us-section",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Titre",
+      "default": "Pourquoi acheter chez Stadium Wear"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        { "value": "h2", "label": "Moyen" },
+        { "value": "h1", "label": "Grand" }
+      ],
+      "default": "h2",
+      "label": "Taille du titre"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        { "value": "1", "label": "1 colonne" },
+        { "value": "2", "label": "2 colonnes" }
+      ],
+      "default": "2",
+      "label": "Colonnes sur mobile"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Jeu de couleurs",
+      "default": "scheme-2"
+    },
+    {
+      "type": "header",
+      "content": "Espacement"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Marge haute",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Marge basse",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "argument",
+      "name": "Argument",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "options": [
+            { "value": "cod", "label": "Paiement à la livraison" },
+            { "value": "truck", "label": "Livraison" },
+            { "value": "return", "label": "Retour / échange" },
+            { "value": "quality", "label": "Qualité contrôlée" },
+            { "value": "whatsapp", "label": "WhatsApp" },
+            { "value": "star", "label": "Étoile" },
+            { "value": "ruler", "label": "Guide des tailles" },
+            { "value": "shield", "label": "Garantie" }
+          ],
+          "default": "cod",
+          "label": "Icône"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titre",
+          "default": "Paiement à la livraison"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Texte",
+          "default": "<p>Vous payez en espèces au livreur, à la réception du colis.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pourquoi nous choisir",
+      "blocks": [
+        {
+          "type": "argument",
+          "settings": {
+            "icon": "cod",
+            "title": "Paiement à la livraison",
+            "text": "<p>Vous payez en espèces au livreur, à la réception du colis.</p>"
+          }
+        },
+        {
+          "type": "argument",
+          "settings": {
+            "icon": "truck",
+            "title": "Livraison rapide",
+            "text": "<p>24 à 48h sur Rabat, Salé, Témara et Bouznika. 2 à 4 jours partout ailleurs au Maroc.</p>"
+          }
+        },
+        {
+          "type": "argument",
+          "settings": {
+            "icon": "return",
+            "title": "Échange sous 48h",
+            "text": "<p>Mauvaise taille ? On échange, à condition que le maillot soit intact et non porté.</p>"
+          }
+        },
+        {
+          "type": "argument",
+          "settings": {
+            "icon": "quality",
+            "title": "Qualité contrôlée",
+            "text": "<p>Chaque maillot est vérifié à la main avant expédition : flocage, coutures, étiquette.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

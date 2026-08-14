@@ -1,0 +1,128 @@
+{{ 'sw-custom.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign bar_id = 'sw-promo-' | append: section.settings.message | handleize | truncate: 40, ''
+-%}
+
+<sw-promo-bar
+  class="sw-promo-bar color-{{ section.settings.color_scheme }} gradient"
+  data-storage-key="{{ bar_id }}"
+  {% if section.settings.dismissible == false %}
+    data-permanent
+  {% endif %}
+  hidden
+>
+  <div class="sw-promo-bar__inner page-width">
+    <p class="sw-promo-bar__text">
+      {%- if section.settings.link != blank -%}
+        <a href="{{ section.settings.link }}" class="sw-promo-bar__link">{{ section.settings.message }}</a>
+      {%- else -%}
+        {{ section.settings.message }}
+      {%- endif -%}
+    </p>
+
+    {%- if section.settings.secondary_message != blank -%}
+      <p class="sw-promo-bar__text sw-promo-bar__text--secondary">{{ section.settings.secondary_message }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.dismissible -%}
+      <button
+        type="button"
+        class="sw-promo-bar__close"
+        aria-label="{{ 'accessibility.close' | t }}"
+      >
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false">
+          <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    {%- endif -%}
+  </div>
+</sw-promo-bar>
+
+<script>
+  // Defined inline and executed synchronously so the bar never flashes in
+  // before we know whether the visitor already dismissed it.
+  (() => {
+    if (customElements.get('sw-promo-bar')) return;
+
+    customElements.define(
+      'sw-promo-bar',
+      class SwPromoBar extends HTMLElement {
+        connectedCallback() {
+          const permanent = this.hasAttribute('data-permanent');
+          const key = this.dataset.storageKey;
+
+          if (!permanent && this.#dismissed(key)) {
+            this.remove();
+            return;
+          }
+
+          this.hidden = false;
+
+          this.querySelector('.sw-promo-bar__close')?.addEventListener('click', () => {
+            try {
+              localStorage.setItem(key, '1');
+            } catch (error) {
+              // Private browsing or storage disabled: hiding for this page view is enough.
+            }
+            this.remove();
+          });
+        }
+
+        #dismissed(key) {
+          try {
+            return localStorage.getItem(key) === '1';
+          } catch (error) {
+            return false;
+          }
+        }
+      }
+    );
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Bandeau promo",
+  "class": "sw-promo-bar-section",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Message principal",
+      "default": "Livraison gratuite partout au Maroc 🇲🇦"
+    },
+    {
+      "type": "text",
+      "id": "secondary_message",
+      "label": "Message secondaire",
+      "info": "Masqué sur les petits écrans. Laissez vide si vous n'avez pas d'offre en cours — mieux vaut rien qu'une fausse urgence."
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Lien"
+    },
+    {
+      "type": "checkbox",
+      "id": "dismissible",
+      "label": "Fermable par le client",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Jeu de couleurs",
+      "default": "scheme-sw-accent"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bandeau promo"
+    }
+  ]
+}
+{% endschema %}
